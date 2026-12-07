@@ -1,18 +1,27 @@
 const express = require('express');
+const path = require('path');
+const fs = require('fs');
 const app = express();
 
 app.use(express.json());
-app.use(express.static('.'));
+
+// Serve only the files the browser needs. Serving the project root would also
+// expose files such as users.json, package.json, and server.js.
+app.get('/', function(req, res) {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.get('/styles.css', function(req, res) {
+    res.sendFile(path.join(__dirname, 'styles.css'));
+});
+
+app.get('/script.js', function(req, res) {
+    res.sendFile(path.join(__dirname, 'script.js'));
+});
 
 app.get('/test', function(req, res) {
     res.json({ message: 'Server is running!' });
 });
-
-app.listen(3000, function() {
-    console.log('StudyDesk server running on http://localhost:3000');
-});
-
-const fs = require('fs');
 
 app.post('/register', function(req, res) {
     const { username, password } = req.body;
@@ -43,7 +52,7 @@ app.post('/login', function(req, res) {
     }
 });
 
-app.get('/assignments/:username', function(reg, res) {
+app.get('/assignments/:username', function(req, res) {
     const users = JSON.parse(fs.readFileSync('users.json'));
     const user = users.find(function(u) { return u.username === req.params.username; });
     if (user) {
@@ -63,4 +72,8 @@ app.post('/assignments/:username', function(req, res) {
     } else {
         res.json({ success: false });
     }
+});
+
+app.listen(3000, function() {
+    console.log('StudyDesk server running on http://localhost:3000');
 });

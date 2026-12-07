@@ -16,7 +16,6 @@ document.getElementById('btn-login').addEventListener('click', async function() 
         currentUser = username;
         document.getElementById('login-screen').style.display = 'none';
         document.getElementById('app').style.display = 'block';
-        loadAssignments();
     } else {
         document.getElementById('auth-message').textContent = data.message;
     }
@@ -35,7 +34,6 @@ document.getElementById('btn-show-login').addEventListener('click', function() {
 document.getElementById('btn-register').addEventListener('click', async function() {
     const username = document.getElementById('reg-username').value;
     const password = document.getElementById('reg-password').value;
-    console.log(username, password);
 
     const response = await fetch('/register', {
         method: 'POST',

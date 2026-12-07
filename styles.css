@@ -20,6 +20,8 @@ body {
 
 /* LOGIN FORM */
 #login-form {
+    display: flex;
+    flex-flow: column nowrap;
     margin: 50px auto;
     width: 70%;
     height: 400px;
@@ -27,24 +29,34 @@ body {
     background-color: var(--paper);
     box-shadow: 2px 4px 14px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06);
     padding: 20px;
+    border-radius: 2px;
 }
 
 #login-form input {
-    display: block;
     margin: 0 auto 20px auto;
     padding: 10px;
     width: 50%;
 }
 
+#login-form a {
+    margin: 0 auto 20px auto;
+    text-decoration: none;
+}
+
 #login-form button {
-    display: block;
-    margin: 20px auto;
+    margin: 0 auto 20px auto;
     padding: 10px;
     width: 50%;
+    background-color: coral;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
 }
 
 /* REGISTRATION FORM */
 #register-form {
+    display: flex;
+    flex-flow: column nowrap;
     margin: 50px auto;
     width: 70%;
     height: 400px;
@@ -52,19 +64,23 @@ body {
     background-color: var(--paper);
     box-shadow: 2px 4px 14px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.06);
     padding: 20px;
+    border-radius: 2px;
 }
 
 #register-form input {
-    display: block;
-    margin: 20px auto;
+    margin: 0 auto 20px auto;
     padding: 10px;
     width: 50%;
 }
 
 #register-form button {
-    display: block;
-    margin: 20px auto;
+    margin: 0 auto 20px auto;
     padding: 10px;
+    width: 50%;
+    background-color: coral;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
 }
 
 /* BINDER */
