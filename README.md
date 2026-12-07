@@ -1,52 +1,47 @@
-## Overview
- 
-StudyDesk is a full-stack study planner, currently in active development, built with vanilla JavaScript and a Node.js REST API. It brings together the assignments, deadlines, and priorities that are usually spread across course portals, email, and calendar tools. The frontend talks to the backend through fetch and async/await, and data is stored as JSON on the server. The UI has a skeuomorphic design: binders on a wooden shelf, ruled notebook paper, and a cork board for urgent reminders.
- 
-> **Status:** Core features complete. Styling polish and database migration in progress.
- 
-[View the GitHub Repository](https://github.com/matontim/studydesk)
- 
----
- 
-## Tech Stack
- 
-| Layer | Technology | Purpose |
-|-------|------------|---------|
-| Frontend | HTML, CSS, JavaScript | UI, interactivity, DOM manipulation |
-| Styling | Handwritten CSS | Skeuomorphic design, gradients, animations |
-| Backend | Node.js, Express | REST API, user authentication |
-| Data | JSON file storage | Per-user persistent data |
-| Version Control | Git, GitHub | Source control and hosting |
- 
----
- 
-## Features
- 
-- **Skeuomorphic design**: wood shelf, coloured binders, ruled notebook paper with hole punches, and cork board sticky notes
-- **User authentication**: registration and login with per-user data stored on the server
-- **Dynamic subject binders**: auto-generated from assignment data, clickable to filter the assignment list in real time
-- **Assignment management**: add, complete with strikethrough, and delete assignments
-- **Due Soon board**: automatically surfaces assignments due within 3 days
-- **Calendar view**: weekly and monthly views with assignment dots on due dates, toggle between views
-- **Active state filtering**: binder click highlights selection and filters the table instantly
----
- 
-## What I Learned
- 
-This project was built incrementally from a static HTML file into a full-stack application. Currently learning DOM manipulation, localStorage, REST APIs, fetch, async/await, and Node.js along the way. Every feature was written without copying boilerplate, which gave me a deep understanding of how the frontend and backend communicate.
- 
----
- 
-## Next Steps
- 
-- Migrate data storage from JSON to a real database (SQLite or PostgreSQL)
-- Style the login screen to match the skeuomorphic theme
-- Deploy with a production Node.js host (Railway or Render)
-- Add a React rebuild as a separate branch to compare approaches
-- Implement TypeScript for added type safety on top of JavaScript
-- Replace login with a production auth system (NextAuth.js)
----
- 
-## Tools
-HTML, CSS, JavaScript, Node.js, Express, Git, GitHub, VS Code
+# StudyDesk
 
+**A centralized academic planner for organizing coursework, managing assignments, and keeping track of deadlines.**
+
+StudyDesk is a personal full-stack web application inspired by my experience as a university student managing coursework across multiple platforms.
+
+<kbd></kbd>
+
+**[View Live Demo](https://portfolio-henna-gamma-37.vercel.app/projects/study-desk)** · **[GitHub Repository](https://github.com/matontim/studydesk)**
+
+## Features
+
+- **Assignment Management:** Create, complete, and delete assignments.
+- **Subject Organization:** Organize coursework by academic subject.
+- **Due Soon Board:** Keep track of upcoming deadlines.
+- **Calendar:** View assignments in weekly and monthly layouts.
+- **Custom Interface:** Skeuomorphic design inspired by physical planners, binders, and corkboards.
+
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express |
+| Data Storage | JSON files, localStorage |
+| Version Control | Git, GitHub |
+
+## Development Roadmap
+
+StudyDesk is actively being developed into a more robust, secure, and maintainable full-stack application.
+
+Planned improvements include:
+
+1. **Architecture:** Refactor and organize the existing backend.
+2. **Database:** Migrate to PostgreSQL and implement relational data modeling.
+3. **Security:** Introduce secure authentication, session management, and authorization.
+4. **Testing:** Implement automated testing and gradually introduce TypeScript.
+5. **Infrastructure:** Containerize with Docker and establish CI/CD using GitHub Actions.
+6. **Product Refinement:** Improve assignment management, search, filtering, and calendar functionality.
+
+## Project Status
+
+**Current Phase:** Architecture & Baseline
+
+**Next Milestone:** Review the existing codebase, document the application architecture, and design the PostgreSQL database schema.
+
+StudyDesk is an ongoing project focused on applying software engineering principles through practical, incremental development.
