@@ -1,0 +1,402 @@
+# StudyDesk — Master Development Plan
+
+**Project owner:** Madeline Matonti  
+**Project:** StudyDesk  
+**Status:** Active development  
+**Development approach:** Architecture-first, incremental implementation  
+**Database:** PostgreSQL  
+**Primary objective:** Balance software engineering development with product quality.
+
+---
+
+# 1. Project Vision
+
+StudyDesk is a centralized academic planning application designed to help university students organize assignments, subjects, and academic deadlines.
+
+The project is being developed as both:
+
+1. A practical application intended to solve an everyday student problem.
+2. A full-stack software engineering project demonstrating application architecture, database engineering, security, testing, and deployment.
+
+The goal is to build an application that is useful, maintainable, secure, and professionally presentable.
+
+# 2. Current Project Status
+
+## Existing implementation
+
+The project began with:
+
+- HTML
+- CSS
+- Vanilla JavaScript
+- Node.js
+- Express
+- JSON-based persistence
+- Browser localStorage
+
+Existing functionality includes:
+
+- Assignment creation and management
+- Subject organization
+- Assignment completion
+- Due Soon bulletin board
+- Weekly and monthly calendar
+- User registration and login interfaces
+
+**Important:** The exact implementation, data flow, and security controls still need to be verified against the latest repository. This is the preliminary baseline.
+
+## Current development phase
+
+**Phase 1 — Architecture and Baseline**
+
+No new major architecture or database implementation should be considered complete yet.
+
+Immediate priorities:
+
+1. Obtain the latest repository source code.
+2. Run and inspect the application.
+3. Map the existing architecture.
+4. Audit current data storage.
+5. Identify bugs and security limitations.
+6. Design the target architecture.
+7. Prepare the PostgreSQL schema.
+
+# 3. Target Technology Stack
+
+| Area | Technology | Status |
+|---|---|---|
+| Frontend | HTML, CSS, JavaScript | Existing |
+| Backend | Node.js, Express | Existing |
+| Database | PostgreSQL | Planned |
+| Database driver | node-postgres | Planned |
+| Migrations | node-pg-migrate | Planned |
+| Backend language | TypeScript | Planned |
+| Testing | Vitest, Supertest | Planned |
+| Code quality | ESLint, Prettier | Planned |
+| Containerization | Docker | Planned |
+| CI/CD | GitHub Actions | Planned |
+
+Technology choices may be adjusted when justified by the architecture.
+
+# 4. Development Roadmap
+
+## Phase 1 — Architecture and Baseline
+
+**Objective:** Understand the existing application before changing it.
+
+Tasks:
+Repository preparation
+[x] Verify the current application runs locally
+[x] Create a development branch
+[x] Inspect current JSON and localStorage usage
+[x] Document existing API endpoints
+
+Architecture
+[x] Draw the current frontend/backend architecture
+[x] Identify security and data-integrity problems
+[x] Define the proposed backend folder structure
+[x] Create an initial API specification
+
+Database design
+[ ] Define users, subjects, and assignments entities
+[ ] Determine primary and foreign keys
+[ ] Define data types and constraints
+[ ] Draw an entity relationship diagram
+[ ] Document the migration strategy
+
+Deliverables:
+- `docs/architecture.md`
+- `docs/api-design.md`
+- `docs/database-schema.md`
+- Current-state architecture diagram
+- Target-state architecture diagram
+
+Completion criteria: The existing implementation is understood and the target system has been designed.
+
+## Phase 2 — PostgreSQL Integration
+
+**Objective:** Replace file-based persistence with relational storage.
+
+Tasks:
+- [ ] Learn relational database fundamentals.
+- [ ] Design users, subjects, and assignments tables.
+- [ ] Define primary and foreign keys.
+- [ ] Define constraints and indexes.
+- [ ] Install and configure PostgreSQL.
+- [ ] Connect Express using node-postgres.
+- [ ] Implement database migrations.
+- [ ] Implement parameterized SQL queries.
+- [ ] Migrate existing application functionality.
+- [ ] Test database persistence and relationships.
+
+Deliverables:
+- PostgreSQL database
+- Initial schema migrations
+- Database connection module
+- Repository/data access layer
+- Database documentation
+
+Completion criteria: Application data is stored in PostgreSQL and relational constraints are enforced.
+
+## Phase 3 — Backend Engineering
+
+**Objective:** Establish a maintainable Express architecture.
+
+Tasks:
+- [ ] Separate application routes.
+- [ ] Implement controllers.
+- [ ] Introduce service-layer business logic.
+- [ ] Introduce repositories for database access.
+- [ ] Establish REST API conventions.
+- [ ] Implement request validation.
+- [ ] Centralize error handling.
+- [ ] Document API endpoints.
+- [ ] Test API behavior.
+
+Deliverables:
+- Modular backend architecture
+- Consistent REST API
+- API documentation
+
+Completion criteria: Backend responsibilities are separated and API behavior is consistent.
+
+## Phase 4 — Authentication and Security
+
+**Objective:** Secure user accounts and application data.
+
+Tasks:
+- [ ] Implement secure password hashing.
+- [ ] Implement server-managed sessions.
+- [ ] Configure secure cookies.
+- [ ] Implement authentication middleware.
+- [ ] Implement resource-level authorization.
+- [ ] Protect against CSRF.
+- [ ] Validate incoming requests.
+- [ ] Add login rate limiting.
+- [ ] Audit sensitive information handling.
+
+Deliverables:
+- Secure authentication workflow
+- Session management
+- Authorization controls
+- Security documentation
+
+Completion criteria: Users cannot access or modify another user's private resources.
+
+## Phase 5 — Testing and TypeScript
+
+**Objective:** Improve reliability and maintainability.
+
+Tasks:
+- [ ] Configure Vitest.
+- [ ] Configure Supertest.
+- [ ] Create a dedicated test database.
+- [ ] Write unit tests.
+- [ ] Write API integration tests.
+- [ ] Test authorization and error cases.
+- [ ] Configure TypeScript.
+- [ ] Migrate backend modules incrementally.
+- [ ] Introduce strict type checking.
+- [ ] Configure ESLint and Prettier.
+
+Deliverables:
+- Automated test suite
+- TypeScript backend
+- Code quality configuration
+
+Completion criteria: Critical application behavior is tested and backend type checking passes.
+
+## Phase 6 — Product Refinement
+
+**Objective:** Improve the application experience.
+
+Tasks:
+- [ ] Implement assignment editing.
+- [ ] Improve subject management.
+- [ ] Add search and filtering.
+- [ ] Improve overdue assignment visibility.
+- [ ] Improve calendar interactions.
+- [ ] Add academic progress summaries.
+- [ ] Improve responsive design.
+- [ ] Improve accessibility.
+- [ ] Evaluate study-session tracking.
+
+Deliverables:
+- Refined StudyDesk interface
+- Improved academic planning functionality
+- Updated user documentation
+
+Completion criteria: Core workflows are intuitive and reliable.
+
+## Phase 7 — Deployment and Infrastructure
+
+**Objective:** Establish a reproducible production deployment.
+
+Tasks:
+- [ ] Create Dockerfile.
+- [ ] Configure Docker Compose.
+- [ ] Containerize PostgreSQL for development.
+- [ ] Separate development and production environments.
+- [ ] Configure GitHub Actions.
+- [ ] Automate testing and linting.
+- [ ] Deploy backend and database.
+- [ ] Configure HTTPS and production secrets.
+- [ ] Implement logging.
+- [ ] Document database backup and recovery.
+
+Deliverables:
+- Docker configuration
+- CI/CD pipeline
+- Production deployment
+- Deployment documentation
+
+Completion criteria: A new developer can set up the application using documented instructions, and the deployed application operates reliably.
+
+# 5. Proposed Database Entities
+
+Initial entities:
+
+### Users
+- id
+- username
+- email
+- password_hash
+- created_at
+
+### Subjects
+- id
+- user_id
+- name
+- color
+- created_at
+
+### Assignments
+- id
+- user_id
+- subject_id
+- title
+- description
+- due_at
+- priority
+- status
+- created_at
+- updated_at
+
+### Sessions
+- id
+- user_id
+- session_token_hash
+- expires_at
+
+### Optional: Study Sessions
+- id
+- user_id
+- subject_id
+- started_at
+- ended_at
+
+The schema is preliminary. Relationships, constraints, deletion behavior, and data types must be finalized during Phase 1.
+
+# 6. Working Method
+
+Every development task follows six steps:
+
+1. Understand the concept.
+2. Design the implementation.
+3. Implement the feature.
+4. Test the behavior.
+5. Document the decision.
+6. Review and confirm completion.
+
+Do not move forward solely because code has been written. Understanding and verification are required.
+
+## Teaching principles
+
+- Explain technical concepts in accessible language.
+- Introduce one major concept at a time.
+- Use StudyDesk examples rather than unrelated exercises.
+- Explain why technologies are being used.
+- Provide diagrams when architecture becomes complicated.
+- Encourage independent implementation.
+- Explain errors and debugging rather than simply replacing code.
+- Include short knowledge checks.
+- Avoid overwhelming the project owner with entire-phase instructions.
+
+# 7. Chat Organization
+
+Use separate conversations for each phase:
+
+- StudyDesk — Phase 1: Architecture & Baseline
+- StudyDesk — Phase 2: PostgreSQL
+- StudyDesk — Phase 3: Backend Engineering
+- StudyDesk — Phase 4: Authentication & Security
+- StudyDesk — Phase 5: Testing & TypeScript
+- StudyDesk — Phase 6: Product Refinement
+- StudyDesk — Phase 7: Deployment & Infrastructure
+
+Each conversation should begin by consulting this master plan and the latest project files.
+
+At the end of each phase, update:
+- Completed tasks
+- Important technical decisions
+- Concepts learned
+- Bugs or outstanding issues
+- Remaining work
+- Recommended next steps
+
+# 8. Engineering Decision Log
+
+Record important decisions here as they are made.
+
+| Decision | Status |
+|---|---|
+| Retain Express | Proposed |
+| Use PostgreSQL | Selected |
+| Use node-postgres initially | Proposed |
+| Use relational migrations | Proposed |
+| Gradually migrate backend to TypeScript | Proposed |
+| Use server-managed sessions | Proposed |
+| Introduce Docker | Planned |
+| Introduce GitHub Actions | Planned |
+
+Record the reasoning and date whenever a decision is finalized or changed.
+
+# 9. Progress Tracker
+
+| Phase | Status |
+|---|---|
+| 1. Architecture & Baseline | In progress — source review pending |
+| 2. PostgreSQL | Not started |
+| 3. Backend Engineering | Not started |
+| 4. Authentication & Security | Not started |
+| 5. Testing & TypeScript | Not started |
+| 6. Product Refinement | Not started |
+| 7. Deployment & Infrastructure | Not started |
+
+# 10. Long-Term Portfolio Objective
+
+StudyDesk should ultimately demonstrate:
+
+- Full-stack software engineering
+- Relational database design and SQL
+- REST API development
+- Secure application architecture
+- Automated testing
+- TypeScript
+- Docker and CI/CD
+- Deployment and operational practices
+- Product design and iterative development
+
+The final portfolio presentation should include:
+
+- Project overview
+- Application screenshots
+- Architecture diagram
+- Entity relationship diagram
+- Technology stack
+- Engineering decisions
+- Testing strategy
+- Deployment instructions
+- Challenges and lessons learned
+
+**Guiding principle: Build something useful, understand how it works, and be able to explain every important engineering decision.**
