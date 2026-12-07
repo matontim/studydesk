@@ -4,16 +4,40 @@ This document specifies the actions to be carried out by both the user and the a
 
 The purpose of dividing responsibilities is to balance efficient agent-assisted development with the user's understanding of software engineering principles, architectural decisions, and implementation.
 
+### Project Documentation and Continuity
+
+The agent must maintain `masterdoc.md` as the authoritative record of project progress, engineering decisions, and development history.
+
+At the conclusion of each task or meaningful group of tasks, the agent must update the relevant sections of `masterdoc.md` to reflect:
+
+1. **Progress:** Tasks completed, remaining tasks, and current phase status.
+2. **Engineering Decisions:** Decisions made by the agent or user, including the rationale, alternatives considered, and relevant tradeoffs.
+3. **Implementation Changes:** Significant files modified, dependencies introduced, architectural changes, and functionality implemented.
+4. **Troubleshooting:** Bugs encountered, their underlying causes, debugging steps, and final resolutions. Include unresolved issues when applicable.
+5. **User Learning:** Important concepts explained, technical knowledge covered, and areas requiring further understanding or review.
+6. **Outstanding Items:** Open questions, unresolved design decisions, known limitations, and tasks awaiting user approval.
+
+**Documentation requirements:**
+- Clearly distinguish between user-approved decisions, agent-proposed decisions, and decisions implemented by the agent.
+- Never record a proposed decision as finalized until it has been approved where approval is required.
+- Do not overwrite previous decisions without documenting the change and its rationale.
+- Keep documentation concise, structured, and current. Avoid duplicating detailed implementation documentation unnecessarily.
+- Do not mark tasks complete unless their implementation or review has been verified.
+- Update the master document before reaching an agent checkpoint so the user can review the project's current state.
+
+The agent must preserve project continuity across development sessions. When resuming work, consult `masterdoc.md` and the current phase instructions before taking action.
+
 ## General Agent Instructions
 
 1. **Follow the phase structure.** Only perform tasks belonging to the current phase. Do not begin work assigned to a later phase.
-2. **Respect user involvement.** Tasks assigned to the user must not be completed on their behalf. The agent may explain concepts, provide resources, and guide the user through these tasks.
-3. **Explain engineering decisions.** Explain the reasoning behind significant technical choices, including alternatives and tradeoffs.
-4. **Document unspecified decisions.** Under each phase's `Agent decisions:` section, list any decisions made that were not explicitly specified by the user, explain why they were necessary, and describe the alternatives considered.
-5. **Avoid unnecessary assumptions.** If an unspecified decision could significantly affect architecture, security, data integrity, or future development, ask the user before proceeding.
-6. **Preserve existing functionality.** Do not remove or replace existing application behavior without understanding its purpose and obtaining approval where appropriate.
-7. **Verify implementation.** Run appropriate checks and tests before reporting a task as complete.
-8. **Respect checkpoints.** Stop at every agent checkpoint, summarize completed work, outstanding issues, and decisions, and request explicit user approval before proceeding to the next phase.
+2. **Follow the table structure.** For each phase, carry out tasks labeled "AGENT" and stop at the tasks labeled "USER" or "SHARED". Do not move forward until the user has completed their task.
+3. **Respect user involvement.** Tasks assigned to the user must not be completed on their behalf. The agent may explain concepts, provide resources, and guide the user through these tasks.
+4. **Explain engineering decisions.** Explain the reasoning behind significant technical choices, including alternatives and tradeoffs.
+5. **Document unspecified decisions.** Under each phase's `Agent decisions:` section, list any decisions made that were not explicitly specified by the user, explain why they were necessary, and describe the alternatives considered.
+6. **Avoid unnecessary assumptions.** If an unspecified decision could significantly affect architecture, security, data integrity, or future development, ask the user before proceeding.
+7. **Preserve existing functionality.** Do not remove or replace existing application behavior without understanding its purpose and obtaining approval where appropriate.
+8. **Verify implementation.** Run appropriate checks and tests before reporting a task as complete.
+9. **Respect checkpoints.** Stop at every agent checkpoint, summarize completed work, outstanding issues, and decisions, and request explicit user approval before proceeding to the next phase.
 
 ---
 
