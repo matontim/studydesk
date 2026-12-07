@@ -322,6 +322,51 @@ Do not move forward solely because code has been written. Understanding and veri
 - Include short knowledge checks.
 - Avoid overwhelming the project owner with entire-phase instructions.
 
+## Learning and troubleshooting process
+
+The project owner should be able to explain the work, not only show the final
+code. Each concept should be introduced with a StudyDesk example, a short
+explanation of its terminology, and a small opportunity to inspect or try it
+before implementation choices are finalized. When useful, provide the exact
+terminal command and explain what each important part does. If a tool is not
+installed, offer a familiar alternative and explain the difference.
+
+Use this troubleshooting sequence when something fails:
+
+1. Record the exact symptom, command or action, and error message.
+2. Identify which part of the system is involved: browser, local storage,
+   network request, Express route, file storage, database, or environment.
+3. Trace the relevant data or request from its starting point to its result.
+4. State a likely cause and what evidence would confirm or disprove it.
+5. Run the smallest safe check that answers that question.
+6. Make a focused change after the cause is understood.
+7. Repeat the same check and inspect the resulting changes.
+8. Record the cause, resolution, verification, and any remaining limitation.
+
+For each significant investigation, keep a short learning record:
+
+| Item | Notes |
+|---|---|
+| Problem or question | What the user observed or wanted to understand. |
+| Evidence | Relevant code, command output, request/response, or application behavior. |
+| Hypothesis | The suspected cause and why it seemed plausible. |
+| Attempt | What the project owner tried and what happened. |
+| Resolution | What changed, or why the issue remains open. |
+| Verification | How the result was checked and what the check established. |
+| Learning | The concept or tool the project owner can now explain. |
+
+Use test data during investigation. Do not include passwords, tokens, or private
+user data in commands copied to public notes or portfolio material. Distinguish
+what was inspected from what was actually run or verified.
+
+### Portfolio explanation
+
+When describing the engineering process on the project website, explain the
+problem, the evidence gathered, the options considered, the decision and its
+tradeoffs, and how the result was verified. Include a lesson learned and note
+unfinished work. Keep claims proportional to the checks that were performed;
+do not present a design draft as implemented or an unrun test as passing.
+
 # 7. Chat Organization
 
 Use separate conversations for each phase:
@@ -352,6 +397,7 @@ Record important decisions here as they are made.
 |---|---|
 | Retain Express | Proposed |
 | Use PostgreSQL | Selected |
+| Create subjects explicitly, independently of assignments | Selected — assignments will reference an existing subject. |
 | Use node-postgres initially | Proposed |
 | Use relational migrations | Proposed |
 | Gradually migrate backend to TypeScript | Proposed |
@@ -365,7 +411,7 @@ Record the reasoning and date whenever a decision is finalized or changed.
 
 | Phase | Status |
 |---|---|
-| 1. Architecture & Baseline | In progress — source review pending |
+| 1. Architecture & Baseline | In progress — application reviewed, current architecture and API documented, target architecture and API drafted; database schema remains. |
 | 2. PostgreSQL | Not started |
 | 3. Backend Engineering | Not started |
 | 4. Authentication & Security | Not started |

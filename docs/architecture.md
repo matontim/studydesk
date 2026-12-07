@@ -133,10 +133,18 @@ The controller handles HTTP details, the service owns application behavior,
 and the repository owns database queries. This keeps SQL out of route handlers
 and lets each layer have one clear job.
 
+### Subject design decision
+
+Subjects are created explicitly by the user, independently of assignments. A
+subject can therefore exist before it has any assignments, and each assignment
+will refer to an existing subject rather than creating one implicitly from a
+free-text subject name. This supports flexible subject setup and avoids
+accidental duplicate subjects caused by spelling or capitalization differences.
+
 ## Decisions still open
 
 - Whether registration requires an email address.
-- Whether subjects are created explicitly or continue to be inferred from assignments.
+- What subject fields users can edit, and what happens to linked assignments if a subject is deleted.
 - Whether assignment completion is represented as a boolean or a status value.
 - Whether `models/` describes plain data shapes or uses a model library.
 - Which session implementation and cookie settings to use in the authentication phase.

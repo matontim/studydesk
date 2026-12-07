@@ -8,6 +8,7 @@ not an implemented or final API contract. The current routes are documented in
 
 - Put application endpoints under `/api`.
 - Represent users, subjects, and assignments as resources.
+- Create subjects explicitly; assignments reference an existing subject.
 - Use the authenticated session to determine which user's data is being read
   or changed. Do not accept a username in an assignment URL as proof of access.
 - Return appropriate HTTP status codes and a consistent JSON error shape.
@@ -49,7 +50,7 @@ statelessness constraint when we decide the authentication design.
 | `POST /api/auth/logout` | Yes | End the current session. |
 | `GET /api/auth/me` | Yes | Return the current user's public account fields. |
 | `GET /api/subjects` | Yes | List the current user's subjects. |
-| `POST /api/subjects` | Yes | Create a subject for the current user. |
+| `POST /api/subjects` | Yes | Explicitly create a subject for the current user, independently of assignments. |
 | `GET /api/assignments` | Yes | List the current user's assignments; optional filters can be added. |
 | `POST /api/assignments` | Yes | Create an assignment belonging to the current user. |
 | `PATCH /api/assignments/:assignmentId` | Yes | Update selected fields on an owned assignment, including completion. |
@@ -108,8 +109,8 @@ identity for this check.
 ## Open API decisions
 
 - Is email required during registration, or is username sufficient?
-- Should a subject be created separately, or automatically when an assignment
-  is added with a new subject name?
+- Which subject fields can users edit, and what should happen to linked
+  assignments if a subject is deleted?
 - Should `dueAt` be a date-only value or a timestamp with a time zone?
 - Which assignment fields are required, and should descriptions be supported?
 - What session expiration and cookie settings should be used?
