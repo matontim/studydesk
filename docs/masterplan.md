@@ -98,11 +98,44 @@ Architecture
 [x] Create an initial API specification
 
 Database design
-[ ] Define users, subjects, and assignments entities
-[ ] Determine primary and foreign keys
-[ ] Define data types and constraints
-[ ] Draw an entity relationship diagram
-[ ] Document the migration strategy
+[x] Define users, subjects, and assignments entities
+[x] Determine primary and foreign keys
+[x] Define data types and constraints
+[x] Draw an entity relationship diagram
+[x] Document the migration strategy
+
+**Current status:** The user reviewed and approved the Phase 1 schema design
+after the agent explained the key relationships and tradeoffs. No database or
+migration implementation has begun.
+
+### Phase 1 work record — 2026-12-07
+
+- The user created and synced the `phase-1-architecture` development branch.
+- The current application was run and inspected through its local page and
+  health endpoint. The public page, stylesheet, script, and health route
+  responded; project files such as `users.json` returned 404 after the static
+  file exposure was fixed.
+- Current API behavior, frontend/backend architecture, and security and
+  data-integrity findings are recorded in `docs/api-documentation.md` and
+  `docs/architecture.md`. The target API and architecture remain proposals in
+  `docs/api-design.md` and `docs/architecture.md`.
+- Troubleshooting: `rg` was not installed in the user's terminal, so the same
+  source search was run with standard `grep`. During Git sync, the branch had
+  local and remote commits; fetching exposed the divergence, the user rebased,
+  and then confirmed that Git was synced.
+- Workflow troubleshooting: the project file is named `AGENT.md` (singular),
+  not `AGENTS.md`. The user confirmed `docs/masterplan.md` as the authoritative
+  progress record.
+- Concepts covered include browser `fetch()` versus Express `req`/`res`,
+  browser `localStorage` versus server JSON storage, and the distinction
+  between an API and REST-style conventions. The schema draft introduces
+  primary keys, foreign keys, and ownership constraints for review.
+- Existing fixes include restricting static routes to public page files,
+  correcting the assignment route's `req` variable, removing the undefined
+  `loadAssignments()` call, and removing a password console log.
+- No PostgreSQL schema or data migration has been implemented. The schema
+  design was approved at the Shared checkpoint; implementation remains deferred
+  until the user decides how and when to begin Phase 2.
 
 Deliverables:
 - `docs/architecture.md`
@@ -112,6 +145,26 @@ Deliverables:
 - Target-state architecture diagram
 
 Completion criteria: The existing implementation is understood and the target system has been designed.
+
+### Agent decisions and proposals
+
+| Topic | Decision / rationale | Status |
+|---|---|---|
+| Master project record | Use `docs/masterplan.md` as the authoritative progress record, as confirmed by the user. | User-approved |
+| Subject creation | Subjects are explicitly created and exist independently of assignments. | User-approved |
+| Database identifiers | Use generated `BIGINT` primary keys so names can change without changing references. | User-approved at Phase 1 checkpoint |
+| Assignment due date | Use PostgreSQL `DATE` to match the date-only UI. | User-approved at Phase 1 checkpoint |
+| Assignment subject ownership | Use a composite foreign key so assignment and subject ownership cannot differ. | User-approved at Phase 1 checkpoint |
+| Assignment completion | Use `completed BOOLEAN` for the current two-state behavior. | User-approved at Phase 1 checkpoint |
+| Subject deletion | Restrict deletion while assignments reference it. | User-approved at Phase 1 checkpoint |
+| Test account migration | Do not import plain-text passwords; recreate test accounts after Phase 4 hashing. | User-approved for planning; no migration performed |
+
+### Outstanding implementation decisions
+
+- Whether to preserve current browser assignments and which user should own them.
+- How to sequence database-backed accounts with the password hashing scheduled for Phase 4.
+- Which subject editing controls and color choices to expose in the UI.
+- How Phase 2 database integration will work with Phase 4 password hashing without importing or retaining plain-text test passwords.
 
 ## Phase 2 — PostgreSQL Integration
 
@@ -411,7 +464,7 @@ Record the reasoning and date whenever a decision is finalized or changed.
 
 | Phase | Status |
 |---|---|
-| 1. Architecture & Baseline | In progress — application reviewed, current architecture and API documented, target architecture and API drafted; database schema remains. |
+| 1. Architecture & Baseline | Complete — current application and target design reviewed and approved at the Shared checkpoint. Phase 2 has not started and awaits the user's direction. |
 | 2. PostgreSQL | Not started |
 | 3. Backend Engineering | Not started |
 | 4. Authentication & Security | Not started |

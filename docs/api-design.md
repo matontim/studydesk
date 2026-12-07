@@ -1,8 +1,8 @@
 # StudyDesk API Design (Initial Draft)
 
-**Status:** Proposed for Phase 1 review. This is a starting point for discussion,
-not an implemented or final API contract. The current routes are documented in
-`api-documentation.md`.
+**Status:** User-approved design direction at the Phase 1 checkpoint
+(2026-12-07). The routes are not implemented. The current routes are documented
+in `api-documentation.md`.
 
 ## Design goals
 
@@ -69,7 +69,7 @@ Content-Type: application/json
 {
   "title": "Read chapter 1",
   "subjectId": "subject-id",
-  "dueAt": "2026-12-15",
+  "dueDate": "2026-12-15",
   "priority": "high"
 }
 ```
@@ -82,7 +82,7 @@ Proposed response (`201`):
     "id": "assignment-id",
     "title": "Read chapter 1",
     "subjectId": "subject-id",
-    "dueAt": "2026-12-15",
+    "dueDate": "2026-12-15",
     "priority": "high",
     "completed": false
   }
@@ -108,10 +108,15 @@ identity for this check.
 
 ## Open API decisions
 
-- Is email required during registration, or is username sufficient?
-- Which subject fields can users edit, and what should happen to linked
-  assignments if a subject is deleted?
-- Should `dueAt` be a date-only value or a timestamp with a time zone?
+- Email remains optional in the schema; confirm the registration form behavior
+  before implementation.
+- Which subject fields can users edit? Since the database restricts deleting a
+  subject while assignments reference it, decide how the UI should guide users
+  through moving or removing those assignments first.
 - Which assignment fields are required, and should descriptions be supported?
 - What session expiration and cookie settings should be used?
 - Which filters should `GET /api/assignments` support in the first version?
+
+The approved schema uses a date-only `dueDate` to match the current date input.
+If a later requirement adds a time of day, revise the field and define its
+time-zone behavior before implementation.

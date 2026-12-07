@@ -75,6 +75,7 @@ visible UI uses browser storage, while the server routes use `users.json`.
 | D9 | Failure responses generally use HTTP 200 and a `success` boolean. | Clients cannot use standard HTTP status handling consistently. |
 | D10 | The assignment model has no enforced schema or constraints. | Required fields, valid priorities, due-date format, and subject ownership are not guaranteed. |
 | D11 | `users.json` is listed in `.gitignore` and is not tracked by Git, while the server assumes it already exists. | A fresh checkout has no user-data file, so auth and assignment routes fail until the file is created. |
+| D12 | `sqlite3` is listed as a dependency, but the inspected application code does not use it. | It adds installation and maintenance cost without providing the current persistence layer; JSON and browser storage remain in use. |
 
 ## Proposed target architecture
 
