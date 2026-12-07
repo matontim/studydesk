@@ -6,7 +6,7 @@ The purpose of dividing responsibilities is to balance efficient agent-assisted 
 
 ### Project Documentation and Continuity
 
-The agent must maintain `masterdoc.md` as the authoritative record of project progress, engineering decisions, and development history.
+The agent must maintain `docs/masterplan.md` as the authoritative record of project progress, engineering decisions, and development history.
 
 At the conclusion of each task or meaningful group of tasks, the agent must update the relevant sections of `masterdoc.md` to reflect:
 
@@ -25,7 +25,7 @@ At the conclusion of each task or meaningful group of tasks, the agent must upda
 - Do not mark tasks complete unless their implementation or review has been verified.
 - Update the master document before reaching an agent checkpoint so the user can review the project's current state.
 
-The agent must preserve project continuity across development sessions. When resuming work, consult `masterdoc.md` and the current phase instructions before taking action.
+The agent must preserve project continuity across development sessions. When resuming work, consult `docs/masterplan.md` and the current phase instructions before taking action.
 
 ## General Agent Instructions
 
