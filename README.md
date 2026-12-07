@@ -1,20 +1,20 @@
 # StudyDesk
 
-**A centralized academic planner for organizing coursework, managing assignments, and keeping track of deadlines.**
+**A full-stack academic planner designed to help students organize coursework, manage assignments, and keep track of deadlines.**
 
-StudyDesk is a personal full-stack web application inspired by my experience as a university student managing coursework across multiple platforms.
+StudyDesk was inspired by my experience as a university student managing coursework across multiple platforms. The goal is to create a centralized workspace that combines assignment management, subject organization, and calendar planning in one application.
 
-<kbd></kbd>
+**[View Deployed Application](https://matontim.github.io/studydesk/)** · **[Portfolio Project](https://portfolio-henna-gamma-37.vercel.app/projects/study-desk)** · **[GitHub Repository](https://github.com/matontim/studydesk)**
 
-**[View Live Demo](https://portfolio-henna-gamma-37.vercel.app/projects/study-desk)** · **[GitHub Repository](https://github.com/matontim/studydesk)**
+*The deployed application is an early version and is still under development.*
 
 ## Features
 
-- **Assignment Management:** Create, complete, and delete assignments.
-- **Subject Organization:** Organize coursework by academic subject.
-- **Due Soon Board:** Keep track of upcoming deadlines.
-- **Calendar:** View assignments in weekly and monthly layouts.
-- **Custom Interface:** Skeuomorphic design inspired by physical planners, binders, and corkboards.
+- **Assignment Management:** Create, organize, and track coursework and deadlines
+- **Subject Organization:** Group assignments by academic subject
+- **Due Soon Board:** Keep upcoming deadlines visible
+- **Calendar:** View assignments in weekly and monthly layouts
+- **Custom Interface:** A skeuomorphic design inspired by physical planners
 
 ## Technology Stack
 
@@ -22,26 +22,23 @@ StudyDesk is a personal full-stack web application inspired by my experience as 
 |---|---|
 | Frontend | HTML, CSS, JavaScript |
 | Backend | Node.js, Express |
-| Data Storage | JSON files, localStorage |
+| Current Data Storage | JSON files, localStorage |
 | Version Control | Git, GitHub |
 
-## Development Roadmap
+## Engineering Design & Development
 
-StudyDesk is actively being developed into a more robust, secure, and maintainable full-stack application.
+StudyDesk is being developed with an emphasis on maintainability, data integrity, security, and practical software engineering principles.
 
-Planned improvements include:
+The planned architecture separates the frontend, backend API, and data layer to make the application easier to maintain and extend. The backend will be organized into modular routes, controllers, services, and database-access components.
 
-1. **Architecture:** Refactor and organize the existing backend.
-2. **Database:** Migrate to PostgreSQL and implement relational data modeling.
-3. **Security:** Introduce secure authentication, session management, and authorization.
-4. **Testing:** Implement automated testing and gradually introduce TypeScript.
-5. **Infrastructure:** Containerize with Docker and establish CI/CD using GitHub Actions.
-6. **Product Refinement:** Improve assignment management, search, filtering, and calendar functionality.
+Key engineering improvements include:
+
+- **Relational Data Modeling:** Migrating to PostgreSQL to support structured relationships between users, subjects, and assignments
+- **REST API Design:** Establishing consistent API endpoints and separating application logic from data access
+- **Authentication & Security:** Implementing password hashing, secure session management, and resource-level authorization
+- **Code Quality & Testing:** Introducing TypeScript, automated testing, and consistent linting and formatting
+- **Deployment & Infrastructure:** Using Docker for containerization and GitHub Actions for continuous integration and deployment
 
 ## Project Status
 
-**Current Phase:** Architecture & Baseline
-
-**Next Milestone:** Review the existing codebase, document the application architecture, and design the PostgreSQL database schema.
-
-StudyDesk is an ongoing project focused on applying software engineering principles through practical, incremental development.
+StudyDesk is an active development project. The current focus is reviewing the existing architecture, documenting application behavior, and designing the PostgreSQL database structure before beginning the backend improvements.
