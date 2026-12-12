@@ -45,6 +45,16 @@ Existing functionality includes:
 
 **Important:** The exact implementation, data flow, and security controls still need to be verified against the latest repository. This is the preliminary baseline.
 
+### Authentication page visual refresh — 2026-12-11
+
+- Updated the welcome, sign-in, and registration views to use a responsive
+  planner-book layout inspired by the user-provided visual references.
+- Kept the existing account endpoints and form actions; registration/sign-in
+  mode changes now also update the heading and retain flex-form layout.
+- Agent design decision: create the planner spread with CSS and native text
+  decoration so it remains lightweight and adapts to narrow screens without
+  introducing image assets or dependencies.
+
 ## Current development phase
 
 **Phase 1 — Architecture and Baseline**
@@ -85,16 +95,57 @@ Technology choices may be adjusted when justified by the architecture.
 **Objective:** Understand the existing application before changing it.
 
 Tasks:
-- [ ] Obtain and inspect the current repository.
-- [ ] Run the application locally.
-- [ ] Identify frontend/backend responsibilities.
-- [ ] Trace the current data flow.
-- [ ] Identify localStorage and JSON persistence.
-- [ ] Document existing API endpoints.
-- [ ] Identify bugs and security concerns.
-- [ ] Create a current-state architecture diagram.
-- [ ] Design the target architecture.
-- [ ] Draft the PostgreSQL entity relationship diagram.
+Repository preparation
+[x] Verify the current application runs locally
+[x] Create a development branch
+[x] Inspect current JSON and localStorage usage
+[x] Document existing API endpoints
+
+Architecture
+[x] Draw the current frontend/backend architecture
+[x] Identify security and data-integrity problems
+[x] Define the proposed backend folder structure
+[x] Create an initial API specification
+
+Database design
+[x] Define users, subjects, and assignments entities
+[x] Determine primary and foreign keys
+[x] Define data types and constraints
+[x] Draw an entity relationship diagram
+[x] Document the migration strategy
+
+**Current status:** The user reviewed and approved the Phase 1 schema design
+after the agent explained the key relationships and tradeoffs. No database or
+migration implementation has begun.
+
+### Phase 1 work record — 2026-12-07
+
+- The user created and synced the `phase-1-architecture` development branch.
+- The current application was run and inspected through its local page and
+  health endpoint. The public page, stylesheet, script, and health route
+  responded; project files such as `users.json` returned 404 after the static
+  file exposure was fixed.
+- Current API behavior, frontend/backend architecture, and security and
+  data-integrity findings are recorded in `docs/api-documentation.md` and
+  `docs/architecture.md`. The target API and architecture remain proposals in
+  `docs/api-design.md` and `docs/architecture.md`.
+- Troubleshooting: `rg` was not installed in the user's terminal, so the same
+  source search was run with standard `grep`. During Git sync, the branch had
+  local and remote commits; fetching exposed the divergence, the user rebased,
+  and then confirmed that Git was synced.
+- Workflow troubleshooting: the project file is named `AGENT.md` (singular),
+  not `AGENTS.md`. The user confirmed `docs/masterplan.md` as the authoritative
+  progress record.
+- Concepts covered include browser `fetch()` versus Express `req`/`res`,
+  browser `localStorage` versus server JSON storage, and the distinction
+  between an API and REST-style conventions. The schema draft introduces
+  primary keys, foreign keys, and ownership constraints for review.
+- Existing fixes include restricting static routes to public page files,
+  correcting the assignment route's `req` variable, removing the undefined
+  `loadAssignments()` call, and removing a password console log.
+- No PostgreSQL schema or data migration has been implemented. The schema
+  design was approved at the Shared checkpoint; implementation remains deferred
+  until the user decides how and when to begin Phase 2.
 
 Deliverables:
 - `docs/architecture.md`
@@ -104,6 +155,26 @@ Deliverables:
 - Target-state architecture diagram
 
 Completion criteria: The existing implementation is understood and the target system has been designed.
+
+### Agent decisions and proposals
+
+| Topic | Decision / rationale | Status |
+|---|---|---|
+| Master project record | Use `docs/masterplan.md` as the authoritative progress record, as confirmed by the user. | User-approved |
+| Subject creation | Subjects are explicitly created and exist independently of assignments. | User-approved |
+| Database identifiers | Use generated `BIGINT` primary keys so names can change without changing references. | User-approved at Phase 1 checkpoint |
+| Assignment due date | Use PostgreSQL `DATE` to match the date-only UI. | User-approved at Phase 1 checkpoint |
+| Assignment subject ownership | Use a composite foreign key so assignment and subject ownership cannot differ. | User-approved at Phase 1 checkpoint |
+| Assignment completion | Use `completed BOOLEAN` for the current two-state behavior. | User-approved at Phase 1 checkpoint |
+| Subject deletion | Restrict deletion while assignments reference it. | User-approved at Phase 1 checkpoint |
+| Test account migration | Do not import plain-text passwords; recreate test accounts after Phase 4 hashing. | User-approved for planning; no migration performed |
+
+### Outstanding implementation decisions
+
+- Whether to preserve current browser assignments and which user should own them.
+- How to sequence database-backed accounts with the password hashing scheduled for Phase 4.
+- Which subject editing controls and color choices to expose in the UI.
+- How Phase 2 database integration will work with Phase 4 password hashing without importing or retaining plain-text test passwords.
 
 ## Phase 2 — PostgreSQL Integration
 
@@ -314,6 +385,51 @@ Do not move forward solely because code has been written. Understanding and veri
 - Include short knowledge checks.
 - Avoid overwhelming the project owner with entire-phase instructions.
 
+## Learning and troubleshooting process
+
+The project owner should be able to explain the work, not only show the final
+code. Each concept should be introduced with a StudyDesk example, a short
+explanation of its terminology, and a small opportunity to inspect or try it
+before implementation choices are finalized. When useful, provide the exact
+terminal command and explain what each important part does. If a tool is not
+installed, offer a familiar alternative and explain the difference.
+
+Use this troubleshooting sequence when something fails:
+
+1. Record the exact symptom, command or action, and error message.
+2. Identify which part of the system is involved: browser, local storage,
+   network request, Express route, file storage, database, or environment.
+3. Trace the relevant data or request from its starting point to its result.
+4. State a likely cause and what evidence would confirm or disprove it.
+5. Run the smallest safe check that answers that question.
+6. Make a focused change after the cause is understood.
+7. Repeat the same check and inspect the resulting changes.
+8. Record the cause, resolution, verification, and any remaining limitation.
+
+For each significant investigation, keep a short learning record:
+
+| Item | Notes |
+|---|---|
+| Problem or question | What the user observed or wanted to understand. |
+| Evidence | Relevant code, command output, request/response, or application behavior. |
+| Hypothesis | The suspected cause and why it seemed plausible. |
+| Attempt | What the project owner tried and what happened. |
+| Resolution | What changed, or why the issue remains open. |
+| Verification | How the result was checked and what the check established. |
+| Learning | The concept or tool the project owner can now explain. |
+
+Use test data during investigation. Do not include passwords, tokens, or private
+user data in commands copied to public notes or portfolio material. Distinguish
+what was inspected from what was actually run or verified.
+
+### Portfolio explanation
+
+When describing the engineering process on the project website, explain the
+problem, the evidence gathered, the options considered, the decision and its
+tradeoffs, and how the result was verified. Include a lesson learned and note
+unfinished work. Keep claims proportional to the checks that were performed;
+do not present a design draft as implemented or an unrun test as passing.
+
 # 7. Chat Organization
 
 Use separate conversations for each phase:
@@ -344,6 +460,7 @@ Record important decisions here as they are made.
 |---|---|
 | Retain Express | Proposed |
 | Use PostgreSQL | Selected |
+| Create subjects explicitly, independently of assignments | Selected — assignments will reference an existing subject. |
 | Use node-postgres initially | Proposed |
 | Use relational migrations | Proposed |
 | Gradually migrate backend to TypeScript | Proposed |
@@ -357,7 +474,7 @@ Record the reasoning and date whenever a decision is finalized or changed.
 
 | Phase | Status |
 |---|---|
-| 1. Architecture & Baseline | In progress — source review pending |
+| 1. Architecture & Baseline | Complete — current application and target design reviewed and approved at the Shared checkpoint. Phase 2 has not started and awaits the user's direction. |
 | 2. PostgreSQL | Not started |
 | 3. Backend Engineering | Not started |
 | 4. Authentication & Security | Not started |

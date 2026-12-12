@@ -23,12 +23,16 @@ document.getElementById('btn-login').addEventListener('click', async function() 
 
 document.getElementById('btn-show-register').addEventListener('click', function() {
     document.getElementById('login-form').style.display = 'none';
-    document.getElementById('register-form').style.display = 'block';
+    document.getElementById('register-form').style.display = 'flex';
+    document.getElementById('auth-title').textContent = 'Create your StudyDesk account';
+    document.getElementById('auth-message').textContent = '';
 });
 
 document.getElementById('btn-show-login').addEventListener('click', function() {
     document.getElementById('register-form').style.display = 'none';
-    document.getElementById('login-form').style.display = 'block';
+    document.getElementById('login-form').style.display = 'flex';
+    document.getElementById('auth-title').textContent = 'Sign in to StudyDesk';
+    document.getElementById('auth-message').textContent = '';
 });
 
 document.getElementById('btn-register').addEventListener('click', async function() {
@@ -46,7 +50,8 @@ document.getElementById('btn-register').addEventListener('click', async function
 
     if (data.success) {
         document.getElementById('register-form').style.display = 'none';
-        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('login-form').style.display = 'flex';
+        document.getElementById('auth-title').textContent = 'Sign in to StudyDesk';
     }
 });
 
