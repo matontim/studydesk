@@ -45,6 +45,16 @@ Existing functionality includes:
 
 **Important:** The exact implementation, data flow, and security controls still need to be verified against the latest repository. This is the preliminary baseline.
 
+### Authentication page visual refresh — 2026-12-11
+
+- Updated the welcome, sign-in, and registration views to use a responsive
+  planner-book layout inspired by the user-provided visual references.
+- Kept the existing account endpoints and form actions; registration/sign-in
+  mode changes now also update the heading and retain flex-form layout.
+- Agent design decision: create the planner spread with CSS and native text
+  decoration so it remains lightweight and adapts to narrow screens without
+  introducing image assets or dependencies.
+
 ## Current development phase
 
 **Phase 1 — Architecture and Baseline**
